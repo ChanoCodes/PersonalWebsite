@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!--box icons-->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+   <!--header design-->
+
+   <header class="header">
+    <div class="nav-container">
+      <a href="home.html" class="logo">Code&Capture</a>
+
+      <i class='bx bx-menu' id="menu-icon"></i> 
+
+      <nav class="navbar">
+        <a href="home.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </div>
+   </header>
+
+   <!--home section design-->
+   <section class="home" id="home">
+    <div class="home-content">
+      <h3>Hi there I'm</h3>
+      <h1>Christian Factor</h1>
+      <h3>and I'm <span id="typing-text"></span></h3>
+      <p> Aspiring Developer | Video Editor | Music Enthusiast Passionate about tech, creativity, and rhythm
+      </p>
+      <div class="social-media">
+        <a href="https://www.facebook.com/Nicsay07"><i class='bx bxl-facebook'></i></a>
+        <a href="https://www.linkedin.com"><i class='bx bxl-linkedin'></i></a>
+        <a href="https://www.instagram.com/its_chiano/"><i class='bx bxl-instagram'></i></a>
+        <a href="https://github.com/ChanoCodes"><i class='bx bxl-github'></i></a>
+        <a href="mailto:factorchristianmarlon@gmail.com"><i class='bx bxl-gmail'></i></a>
+
+      </div>
+      <a href="#" class="btn">Download Resume</a>
+    </div>
+
+    <div class="home-img">
+      <img src="images/chbg.png" alt="">
+    </div>
+   </section>
+   <!--about section design-->
+  <script>
+   const menuIcon = document.querySelector('#menu-icon');
+   const navbar = document.querySelector('.navbar');
+
+   menuIcon.onclick = () => {
+     navbar.classList.toggle('active');
+   };
+
+   document.querySelectorAll('.navbar a').forEach(link => {
+     link.addEventListener('click', () => {
+       navbar.classList.remove('active');
+     });
+   });
+
+   document.addEventListener('click', (e) => {
+     if (!navbar.contains(e.target) && !menuIcon.contains(e.target)) {
+       navbar.classList.remove('active');
+     }
+   });
+
+   const textElement = document.getElementById('typing-text');
+    const phrases = [
+      'a Student From Bicol University',
+      'Learning to Become a Developer'
+    ];
+    
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingDelay = 100; // Speed of typing
+    let erasingDelay = 50; // Speed of erasing
+    let newPhraseDelay = 2000; // Delay before starting new phrase
+    
+    function type() {
+      const currentPhrase = phrases[phraseIndex];
+      
+      if (isDeleting) {
+        // Remove characters
+        textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        typingDelay = erasingDelay;
+      } else {
+        // Add characters
+        textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        typingDelay = 100;
+      }
+      
+      // If word is complete
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typingDelay = newPhraseDelay; // Pause at end
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typingDelay = 500; // Pause before starting new word
+      }
+      
+      setTimeout(type, typingDelay);
+    }
+    
+    // Start the typing animation when the page loads
+    window.addEventListener('load', type);
+  </script>
+
+
+</body>
+</html>

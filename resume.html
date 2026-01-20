@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - Christian Factor</title>
+  <!--box icons-->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+   <!--header design-->
+   <header class="header">
+    <div class="nav-container">
+      <a href="home.html" class="logo">Code&Capture</a>
+
+      <i class='bx bx-menu' id="menu-icon"></i> 
+
+      <nav class="navbar">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </div>
+   </header>
+
+   <!--resume section design-->
+   <section class="resume" id="resume">
+    <div class="resume-container">
+      <h2 class="resume-title">My <span>Resume</span></h2>
+      
+      <!-- Download Section -->
+      <div class="download-section">
+        <a href="assets/resume/Christian_Factor_Resume.pdf" download="assets/resume/Christian_Factor_Resume.pdf" class="download-btn">
+          <i class='bx bx-download'></i>
+          Download Resume (PDF)
+        </a>
+      </div>
+
+      <!-- PDF Viewer Section -->
+      <div class="pdf-viewer-section">
+        <div class="pdf-preview-container">
+          <iframe 
+            src="assets/resume/Christian_Factor_Resume.pdf#toolbar=0" 
+            class="pdf-preview"
+            title="Resume Preview">
+            <p>Your browser does not support PDFs. <a href="assets/resume/Christian_Factor_Resume.pdf" download>Download the PDF</a> instead.</p>
+          </iframe>
+        </div>
+      </div>
+    </div>
+   </section>
+
+   <script>
+    // Mobile menu toggle
+    const menuIcon = document.querySelector('#menu-icon');
+    const navbar = document.querySelector('.navbar');
+
+    menuIcon.onclick = () => {
+      navbar.classList.toggle('active');
+    };
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.navbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.remove('active');
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target) && !menuIcon.contains(e.target)) {
+        navbar.classList.remove('active');
+      }
+    });
+   </script>
+</body>
+</html>
+
